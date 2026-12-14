@@ -1,0 +1,55 @@
+<div class="container">
+  <h2 class="text-center">Sign Up for Our Newsletter</h2>
+
+  <fieldset class="signup-fieldset">
+    <legend>Registration</legend>
+    <form class="signup-form" name="signupForm" novalidate ng-submit="signupCtrl.submit(signupForm)">
+      <input type="text" name="firstName" placeholder="First name"
+        ng-model="signupCtrl.userInfo.firstName" required>
+      <span ng-if="signupForm.firstName.$error.required && signupForm.firstName.$touched">
+        First name is required.
+      </span>
+      <br>
+
+      <input type="text" name="lastName" placeholder="Last name"
+        ng-model="signupCtrl.userInfo.lastName" required>
+      <span ng-if="signupForm.lastName.$error.required && signupForm.lastName.$touched">
+        Last name is required.
+      </span>
+      <br>
+
+      <input type="email" name="email" placeholder="Email address"
+        ng-model="signupCtrl.userInfo.email" required>
+      <span ng-if="signupForm.email.$invalid && signupForm.email.$touched">
+        Must be a valid email address: handle@domain format
+      </span>
+      <br>
+
+      <input type="text" name="phone" placeholder="Phone ###-###-####"
+        ng-model="signupCtrl.userInfo.phone"
+        pattern="(\d{3})-(\d{3})-(\d{4})" required>
+      <span ng-if="signupForm.phone.$invalid && signupForm.phone.$touched">
+        Phone must be in the format ###-###-####.
+      </span>
+      <br>
+
+      <input type="text" name="favoriteDish" placeholder="Favorite dish (L0)"
+        ng-model="signupCtrl.userInfo.favoriteDish"
+        pattern="[A-Za-z]+[0-9]+" required
+        ng-blur="signupCtrl.validateFavoriteDish(signupForm.favoriteDish)">
+      <span ng-if="signupForm.favoriteDish.$invalid && signupForm.favoriteDish.$touched">
+        Enter a menu number such as L0.
+      </span>
+      <span ng-if="signupCtrl.noSuchMenuItem">
+        No such menu number exists.
+      </span>
+      <br>
+
+      <button type="submit" ng-disabled="signupForm.$invalid">Submit</button>
+    </form>
+  </fieldset>
+
+  <div style="margin-top: 10px;" ng-if="signupCtrl.saved">
+    Your information has been saved
+  </div>
+</div>
