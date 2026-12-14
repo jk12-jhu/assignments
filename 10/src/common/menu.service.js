@@ -22,6 +22,16 @@ function MenuService($http, ApiPath) {
     });
   };
 
+  service.getMenuItem = function (shortName) {
+    var numberStart = shortName.search(/[0-9]/);
+    var category = shortName.substring(0, numberStart);
+    var number = shortName.substring(numberStart);
+
+    return $http.get('https://coursera-jhu-default-rtdb.firebaseio.com/menu_items/' + category + '/menu_items/' + number + '.json').then(function (response) {
+      return response.data;
+    });
+  };
+
 }
 
 
