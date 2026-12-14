@@ -1,0 +1,23 @@
+<div class="container my-info-page">
+  <h2 class="text-center">My Information</h2>
+
+  <div ng-if="!myInfoCtrl.userInfo" class="text-center">
+    <p>Not Signed up Yet. <a ui-sref="public.signup">Sign Up now!</a></p>
+  </div>
+
+  <div ng-if="myInfoCtrl.userInfo">
+    <p><strong>First name:</strong> {{myInfoCtrl.userInfo.firstName}}</p>
+    <p><strong>Last name:</strong> {{myInfoCtrl.userInfo.lastName}}</p>
+    <p><strong>Email:</strong> {{myInfoCtrl.userInfo.email}}</p>
+    <p><strong>Phone:</strong> {{myInfoCtrl.userInfo.phone}}</p>
+
+    <h3>Favorite dish</h3>
+    <div class="my-info-favorite" ng-if="myInfoCtrl.favoriteMenuItem">
+      <img class="img-responsive"
+           ng-src="images/menu/{{myInfoCtrl.category}}/{{myInfoCtrl.favoriteMenuItem.short_name}}.jpg"
+           alt="{{myInfoCtrl.favoriteMenuItem.name}}">
+      <h3>{{myInfoCtrl.favoriteMenuItem.name}}</h3>
+      <p>{{myInfoCtrl.favoriteMenuItem.description}}</p>
+    </div>
+  </div>
+</div>

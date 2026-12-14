@@ -23,6 +23,10 @@
   opacity: 1;
 }
 
+.my-info-favorite img {
+  max-width: 250px;
+}
+
 /* HOME PAGE */
 .container .jumbotron {
   box-shadow: 0 0 50px #3F0C1F;

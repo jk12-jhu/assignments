@@ -30,7 +30,7 @@
             return;
           }
 
-          SignupService.saveUserInfo($ctrl.userInfo);
+          SignupService.saveUserInfo($ctrl.userInfo, menuItem);
           $ctrl.saved = true;
         }, function () {
           $ctrl.noSuchMenuItem = true;
