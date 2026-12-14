@@ -35,7 +35,8 @@
 
       <input type="text" name="favoriteDish" placeholder="Favorite dish (L0)"
         ng-model="signupCtrl.userInfo.favoriteDish"
-        pattern="[A-Za-z]+[0-9]+" required>
+        pattern="[A-Za-z]+[0-9]+" required
+        ng-blur="signupCtrl.validateFavoriteDish(signupForm.favoriteDish)">
       <span ng-if="signupForm.favoriteDish.$invalid && signupForm.favoriteDish.$touched">
         Enter a menu number such as L0.
       </span>
